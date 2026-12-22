@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router';
 import { AnimateIcon } from '@animate-ui/react/icons';
 import { getProjectCoverScreens, getProjectImage, projects } from '../data/projects';
@@ -7,11 +8,14 @@ import { RoleBadge } from './RoleBadge';
 import { SectionReveal } from './SectionReveal';
 
 export function SelectedProjects() {
+  const [showMore, setShowMore] = useState(false);
+  const visibleProjects = showMore ? projects : projects.slice(0, 4);
+
   return (
     <SectionReveal className="page-width projects-preview" id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">Selected Projects</h2>
       <ul className="project-grid" role="list">
-        {projects.map(({ slug, title, dateRange, summary, role, coverScreens }) => {
+        {visibleProjects.map(({ slug, title, dateRange, summary, role, coverScreens }) => {
           const cover = getProjectImage(slug);
           const screens = getProjectCoverScreens(coverScreens);
 
@@ -26,8 +30,8 @@ export function SelectedProjects() {
                 >
                   <div className="project-card-media" data-project-cover={slug}>
                     {screens.length ? (
-                      screens.map(({ src, label }) => (
-                        <ProjectScreenshot key={src} portrait src={src} alt={label} loading="lazy" decoding="async" />
+                      screens.map(({ src, label, portrait }) => (
+                        <ProjectScreenshot key={src} portrait={portrait} src={src} alt={label} loading="lazy" decoding="async" />
                       ))
                     ) : cover ? (
                       <img src={cover} alt={`${title} project screenshot`} loading="lazy" decoding="async" />
@@ -53,6 +57,11 @@ export function SelectedProjects() {
           );
         })}
       </ul>
+      {projects.length > 4 && (
+        <button className="projects-see-more" type="button" onClick={() => setShowMore((shown) => !shown)}>
+          {showMore ? 'See less' : 'See more'}
+        </button>
+      )}
     </SectionReveal>
   );
 }

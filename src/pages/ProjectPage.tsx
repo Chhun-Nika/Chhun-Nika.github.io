@@ -77,8 +77,8 @@ export function ProjectPage() {
           {screens.length || cover ? (
             <div className="project-detail-media" data-project-cover={project.slug}>
               {screens.length ? (
-                screens.map(({ src, label }) => (
-                  <ProjectScreenshot key={src} className="project-detail-cover" portrait src={src} alt={label} />
+                screens.map(({ src, label, portrait }) => (
+                  <ProjectScreenshot key={src} className="project-detail-cover" portrait={portrait} src={src} alt={label} />
                 ))
               ) : (
                 <ProjectScreenshot

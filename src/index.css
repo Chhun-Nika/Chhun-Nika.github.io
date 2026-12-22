@@ -552,6 +552,23 @@ a.hero-contact:hover {
   gap: 1rem;
 }
 
+.projects-see-more {
+  display: block;
+  margin: 1.5rem auto 0;
+  padding: 0.7rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+  background: var(--nav-surface);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.projects-see-more:hover {
+  border-color: var(--accent);
+}
+
 .project-card {
   display: flex;
   flex-direction: column;
@@ -1083,6 +1100,12 @@ a.project-action-secondary:hover {
   overflow: hidden;
 }
 
+.project-gallery:not([data-orientation]) .project-gallery-image {
+  flex: none;
+  height: clamp(12rem, 18vw, 17rem);
+  aspect-ratio: auto;
+}
+
 .project-gallery[data-orientation="portrait"] :is(.project-gallery-image, .project-image-placeholder) {
   flex: none;
   place-items: center;
@@ -1307,6 +1330,11 @@ a.project-action-secondary:hover {
 
   .project-gallery:not([data-orientation]) figure:first-child:is(:nth-last-child(2), :nth-last-child(n + 4)) {
     grid-column: auto;
+  }
+
+  .project-gallery:not([data-orientation]) .project-gallery-image {
+    height: auto;
+    aspect-ratio: 16 / 10;
   }
 }
 
